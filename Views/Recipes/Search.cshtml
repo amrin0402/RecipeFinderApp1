@@ -1,0 +1,27 @@
+@model List<RecipeFinderApp1.Models.Meal>
+    @{ ViewData["Title"] = "Search Results"; }
+
+    <h3>Search Results</h3>
+
+    @if (Model == null || !Model.Any())
+{
+    <div class="alert alert-info">No recipes found.</div>
+}
+else
+{
+    <div class="row">
+        @foreach (var meal in Model)
+        {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="@meal.StrMealThumb" class="card-img-top" alt="@meal.StrMeal" />
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">@meal.StrMeal</h5>
+                    <p class="card-text"><small>@meal.StrCategory - @meal.StrArea</small></p>
+                    <a asp-controller="Recipes" asp-action="Details" asp-route-id="@meal.IdMeal" class="btn btn-primary mt-auto">View Details</a>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+}

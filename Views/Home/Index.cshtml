@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+<div class="row">
+    <div class="col-md-8">
+        <h2>Recipe Finder 🍽️</h2>
+        <p>Search recipes from TheMealDB. Try "chicken", "beef", "pasta".</p>
+        <form asp-controller="Recipes" asp-action="Search" method="get" class="d-flex">
+            <input class="form-control me-2" type="search" name="keyword" placeholder="Enter keyword (e.g. chicken)" required />
+            <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+    </div>
+    <div class="col-md-4 text-end">
+        <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="Random">🎲 Random Recipe</a>
+    </div>
+</div>

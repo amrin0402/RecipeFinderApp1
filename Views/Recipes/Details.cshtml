@@ -1,0 +1,66 @@
+@model RecipeFinderApp1.Models.Meal
+@{
+    ViewData["Title"] = Model?.StrMeal ?? "Recipe Details";
+}
+
+<div class="row g-4">
+    <!-- Meal Image -->
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <img src="@Model.StrMealThumb" class="card-img-top rounded" alt="@Model.StrMeal" />
+        </div>
+    </div>
+
+    <!-- Meal Info -->
+    <div class="col-md-7">
+        <div class="card p-4 shadow-sm">
+            <h2 class="card-title mb-3">@Model.StrMeal</h2>
+
+            <p><strong>Category:</strong> @Model.StrCategory</p>
+            <p><strong>Area:</strong> @Model.StrArea</p>
+
+            <!-- Ingredients -->
+            <h4 class="mt-4">Ingredients</h4>
+            <ul class="list-group list-group-flush mb-3">
+                @foreach (var item in Model.IngredientsList)
+                {
+                    <li class="list-group-item">@item</li>
+                }
+            </ul>
+
+            <!-- Instructions -->
+            <h4>Instructions</h4>
+            <p style="white-space: pre-wrap;">@Model.StrInstructions</p>
+
+            <!-- YouTube Video -->
+            @if (!string.IsNullOrWhiteSpace(Model.StrYoutube))
+            {
+                string youtubeId = null;
+                if (Model.StrYoutube.Contains("v="))
+                {
+                    var parts = Model.StrYoutube.Split("v=");
+                    youtubeId = parts.Length > 1 ? parts[1].Split('&')[0] : null;
+                }
+                else if (Model.StrYoutube.Contains("youtu.be/"))
+                {
+                    var parts = Model.StrYoutube.Split("youtu.be/");
+                    youtubeId = parts.Length > 1 ? parts[1].Split('?')[0] : null;
+                }
+
+                if (!string.IsNullOrEmpty(youtubeId))
+                {
+                    <h4 class="mt-4">Video Tutorial</h4>
+                    <div class="ratio ratio-16x9 mb-3">
+                        <iframe src="https://www.youtube.com/embed/@(youtubeId)" title="YouTube video" allowfullscreen></iframe>
+                    </div>
+                }
+                else
+                {
+                    <p class="mt-3">
+                        <a href="@Model.StrYoutube" target="_blank" class="btn btn-primary">Watch on YouTube</a>
+                    </p>
+                }
+            }
+        </div>
+    </div>
+</div>
